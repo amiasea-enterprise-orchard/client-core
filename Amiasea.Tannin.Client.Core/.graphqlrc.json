@@ -1,0 +1,22 @@
+{
+  "schema": "../../../host-api/src/Amiasea.Tannin.Host.Api/Schemas/Core.graphql",
+  "documents": "Operations/**/*.graphql",
+  "extensions": {
+    "strawberryShake": {
+      "name": "CoreClient",
+      "namespace": "Amiasea.Tannin.Client.Core.GraphQL",
+      "dependencyInjection": true,
+      "razorComponents": true,
+      "records": {
+        "inputs": false,
+        "entities": false
+      },
+      "transportProfiles": [
+        {
+          "default": "Http",
+          "subscription": "WebSocket"
+        }
+      ]
+    }
+  }
+}

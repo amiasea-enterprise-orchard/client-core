@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ConsumedGraphQLSchema Include="Core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="StrawberryShake.Blazor" Version="16.7.7" />
+  </ItemGroup>
+
+  <!-- <Target Name="SyncLocalGraphQLSchemas" BeforeTargets="GenerateCSharpClients" Condition="'$(Configuration)' == 'Debug' and '$(SkipSchemaExport)' != 'true'">
+
+    <PropertyGroup>
+      <ApiProjectPath>..\..\..\host-api\src\Amiasea.Tannin.Host.Api\Amiasea.Tannin.Host.Api.csproj</ApiProjectPath>
+      <GraphQLSchemaOutputDir>$(MSBuildProjectDirectory)\Schemas</GraphQLSchemaOutputDir>
+    </PropertyGroup>
+
+    <Message Importance="high"
+         Text="Exporting schema %(ConsumedGraphQLSchema.Identity) from $(ApiProjectPath) to $(GraphQLSchemaOutputDir)" />
+
+    <MSBuild Projects="$(ApiProjectPath)" Targets="ExportGraphQLSchema" Properties="Configuration=$(Configuration);SchemaName=%(ConsumedGraphQLSchema.Identity);GraphQLSchemaOutputDir=$(GraphQLSchemaOutputDir)" />
+  
+    <Error Condition="!Exists('$(GraphQLSchemaOutputDir)\Core.graphql')"
+       Text="Schema export did not produce Core.graphql." />
+  </Target> -->
+
+</Project>
