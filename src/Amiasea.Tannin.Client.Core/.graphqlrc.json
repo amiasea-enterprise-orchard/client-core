@@ -1,5 +1,5 @@
 {
-  "schema": "../../../host-api/src/Amiasea.Tannin.Host.Api/Schemas/Core.graphql",
+  "schema": "Schemas/Core.graphql",
   "documents": "Operations/**/*.graphql",
   "extensions": {
     "strawberryShake": {
