@@ -1,0 +1,58 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>Amiasea.Tannin.Client.Core</PackageId>
+    <Title>Amiasea Tannin Client Core</Title>
+    <Description>Amiasea Tannin Client Core</Description>
+    <Authors>Amiasea</Authors>
+    <Company>Amiasea</Company>
+    <Product>Amiasea Tannin</Product>
+    <Copyright>Copyright © Amiasea</Copyright>
+    <PackageTags>amiasea;tannin</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/amiasea-enterprise-orchard/client-core</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="StrawberryShake.Blazor" Version="16.7.7" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <PackageReference Include="Amiasea.Tannin.Api.Schemas"
+                      Version="1.0.2"
+                      GeneratePathProperty="true"
+                      ExcludeAssets="contentFiles" />
+  </ItemGroup>
+
+  <Target Name="PrepareGraphQLSchema"
+        BeforeTargets="_GenerateGraphQLCode;BeforeCompile">
+
+    <MakeDir Directories="$(MSBuildProjectDirectory)\Schemas" />
+
+    <!-- Debug: invoke Host API's schema export target -->
+    <MSBuild
+      Condition="'$(Configuration)' == 'Debug'"
+      Projects="$(MSBuildProjectDirectory)\..\..\..\..\host-api\src\Amiasea.Tannin.Host.Api\Amiasea.Tannin.Host.Api.csproj"
+      Targets="ExportGraphQLSchema"
+      Properties="Configuration=$(Configuration);GraphQLSchemaOutputDir=$(MSBuildProjectDirectory)\Schemas;SchemaName=Core" />
+
+    <!-- Release: stage the published schema package -->
+    <Copy
+      Condition="'$(Configuration)' == 'Release'"
+      SourceFiles="$(PkgAmiasea_Tannin_Api_Schemas)\contentFiles\any\any\Schemas\Core.graphql"
+      DestinationFiles="$(MSBuildProjectDirectory)\Schemas\Core.graphql"
+      SkipUnchangedFiles="true" />
+
+    <ItemGroup>
+      <GraphQL Include="$(MSBuildProjectDirectory)\Schemas\Core.graphql"
+              Exclude="@(GraphQL)" />
+    </ItemGroup>
+
+  </Target>
+
+</Project>
